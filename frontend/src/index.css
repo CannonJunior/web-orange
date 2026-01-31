@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* iOS-style base styles */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ios-gray-100 dark:bg-ios-gray-900 text-ios-gray-900 dark:text-white;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* Safe area padding for iOS */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@layer components {
+  /* iOS-style card */
+  .ios-card {
+    @apply bg-white dark:bg-ios-gray-800 rounded-ios shadow-ios;
+  }
+
+  /* iOS-style list item */
+  .ios-list-item {
+    @apply flex items-center px-4 py-3 bg-white dark:bg-ios-gray-800;
+    @apply border-b border-ios-gray-200 dark:border-ios-gray-700;
+  }
+
+  .ios-list-item:last-child {
+    @apply border-b-0;
+  }
+
+  /* iOS-style button */
+  .ios-button {
+    @apply px-4 py-2 rounded-ios font-medium transition-all;
+    @apply active:scale-95;
+  }
+
+  .ios-button-primary {
+    @apply ios-button bg-ios-blue text-white;
+    @apply hover:bg-blue-600;
+  }
+
+  .ios-button-secondary {
+    @apply ios-button bg-ios-gray-200 dark:bg-ios-gray-700 text-ios-gray-900 dark:text-white;
+    @apply hover:bg-ios-gray-300 dark:hover:bg-ios-gray-600;
+  }
+
+  .ios-button-danger {
+    @apply ios-button bg-ios-red text-white;
+    @apply hover:bg-red-600;
+  }
+
+  /* iOS-style input */
+  .ios-input {
+    @apply w-full px-4 py-3 rounded-ios;
+    @apply bg-ios-gray-100 dark:bg-ios-gray-800;
+    @apply border border-ios-gray-200 dark:border-ios-gray-700;
+    @apply focus:outline-none focus:ring-2 focus:ring-ios-blue focus:border-transparent;
+  }
+}
+
+@layer utilities {
+  /* Blur effect for iOS-style backgrounds */
+  .backdrop-blur-ios {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+}
